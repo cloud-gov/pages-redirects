@@ -210,3 +210,10 @@ server {
   server_name fehrm.gov;
   return 302 https://$target_domain$request_uri;
 }
+
+# www.challenge.gov to https://tts.gsa.gov/challenges/
+server {
+  listen {{ PORT }};
+  server_name www.challenge.gov;
+  return 301 https://tts.gsa.gov/challenges/;
+}
